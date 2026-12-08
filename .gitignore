@@ -102,3 +102,7 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Local desktop app bundle & macOS metadata
+MusicDL.app/
+.DS_Store

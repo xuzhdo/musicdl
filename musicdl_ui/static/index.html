@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicDL Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+        <span class="brand-name">MusicDL</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="search" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="nav-label">搜索下载</span>
+        </button>
+        <button class="nav-item" data-view="playlist" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></svg>
+          <span class="nav-label">歌单解析</span>
+        </button>
+        <button class="nav-item" data-view="downloads" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span class="nav-label">下载任务</span>
+          <span class="nav-count tabular" id="navDownloadCount"></span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+          <span class="nav-label">本地曲库</span>
+          <span class="nav-count tabular" id="navLibraryCount"></span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="nav-label">下载设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-folder-btn" id="sidebarOpenFolderBtn" type="button" title="在访达中打开下载目录">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span class="sidebar-folder-text" id="sidebarDirLabel">~/Music/MusicDL</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="workspace">
+      <!-- VIEW 1: SEARCH -->
+      <section class="view active" id="view-search" aria-label="搜索下载">
+        <header class="view-header">
+          <form class="search-bar" id="searchForm">
+            <svg class="search-bar-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="输入歌名、歌手或专辑名，按回车搜索"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="text-btn hidden" id="stopSearchBtn">停止</button>
+            <button type="submit" class="primary-btn" id="searchSubmitBtn">搜索</button>
+          </form>
+
+          <div class="source-summary-row">
+            <div class="source-summary-left">
+              <span class="muted-label">当前音源：</span>
+              <span class="source-summary-text" id="activeSourcesSummary">咪咕音乐、网易云音乐、酷我音乐、QQ 音乐</span>
+            </div>
+            <button type="button" class="text-btn accent-link" id="toggleSourcePanelBtn" aria-expanded="false">
+              选择音乐源
+            </button>
+          </div>
+
+          <!-- Collapsible Source Picker -->
+          <div class="source-panel hidden" id="sourcePanel">
+            <div class="source-panel-bar">
+              <div class="source-group-tabs" id="sourceGroupTabs" role="tablist"></div>
+              <div class="source-panel-actions">
+                <button type="button" class="text-btn" id="presetDefaultSourcesBtn">常用 4 源</button>
+                <button type="button" class="text-btn" id="selectGroupSourcesBtn">全选本组</button>
+                <button type="button" class="text-btn" id="clearSourcesBtn">清空</button>
+              </div>
+            </div>
+            <div class="source-grid" id="sourceGrid"></div>
+          </div>
+        </header>
+
+        <!-- Search Progress & Toolbar -->
+        <div class="toolbar hidden" id="searchToolbar">
+          <div class="toolbar-left">
+            <label class="checkbox-label">
+              <input type="checkbox" id="selectAllSearch" />
+              <span>全选</span>
+            </label>
+            <span class="toolbar-status tabular" id="searchStatusText"></span>
+          </div>
+          <div class="toolbar-right">
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterLosslessOnly" />
+              <span>仅看无损</span>
+            </label>
+            <select id="filterSourceSelect" class="compact-select" aria-label="按音源筛选">
+              <option value="all">全部音源</option>
+            </select>
+            <button type="button" class="primary-btn compact-btn hidden" id="batchDownloadBtn">
+              下载选中 (<span id="selectedCountNum" class="tabular">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Table Container -->
+        <div class="scroll-area" id="searchScrollArea">
+          <div class="empty-state" id="searchEmptyState">
+            <h2>搜索并下载全网音乐</h2>
+            <p>支持 50 余个音乐平台实时聚合搜索，点击即可在线试听、勾选批量下载并自动写入封面与歌词标签。</p>
+            <div class="quick-queries">
+              <span class="muted-label">试试搜索：</span>
+              <button type="button" class="quick-link" data-query="周杰伦 晴天">周杰伦 晴天</button>
+              <button type="button" class="quick-link" data-query="陈奕迅 十年">陈奕迅 十年</button>
+              <button type="button" class="quick-link" data-query="林俊杰 江南">林俊杰 江南</button>
+              <button type="button" class="quick-link" data-query="邓紫棋 泡沫">邓紫棋 泡沫</button>
+            </div>
+          </div>
+
+          <div class="track-list hidden" id="searchTrackList" role="table" aria-label="搜索结果">
+            <div class="track-head" role="row">
+              <span class="col-check"></span>
+              <span class="col-title">曲目 / 艺人</span>
+              <span class="col-album">专辑</span>
+              <span class="col-source">来源</span>
+              <span class="col-quality">音质与大小</span>
+              <span class="col-duration">时长</span>
+              <span class="col-actions">操作</span>
+            </div>
+            <div id="searchRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PLAYLIST PARSER -->
+      <section class="view" id="view-playlist" aria-label="歌单解析">
+        <header class="view-header">
+          <h1 class="view-title">歌单链接解析</h1>
+          <form class="playlist-form" id="playlistForm">
+            <input
+              type="url"
+              id="playlistUrlInput"
+              class="search-input"
+              placeholder="粘贴网易云、QQ 音乐、酷我、咪咕、Spotify 等歌单链接"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <select id="playlistSourceSelect" class="compact-select" aria-label="指定歌单平台">
+              <option value="auto">自动识别平台</option>
+            </select>
+            <button type="submit" class="primary-btn" id="playlistParseBtn">解析歌单</button>
+          </form>
+        </header>
+
+        <div class="toolbar hidden" id="playlistToolbar">
+          <div class="toolbar-left">
+            <label class="checkbox-label">
+              <input type="checkbox" id="selectAllPlaylist" />
+              <span>全选</span>
+            </label>
+            <span class="toolbar-status tabular" id="playlistStatusText"></span>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="primary-btn compact-btn hidden" id="batchDownloadPlaylistBtn">
+              下载选中 (<span id="playlistSelectedCount" class="tabular">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll-area">
+          <div class="empty-state" id="playlistEmptyState">
+            <h2>整张歌单一键导入</h2>
+            <p>直接粘贴公开歌单网页链接，系统会自动识别所属平台并提取所有可下载曲目，支持试听与整单批量下载。</p>
+          </div>
+          <div class="track-list hidden" id="playlistTrackList">
+            <div class="track-head">
+              <span class="col-check"></span>
+              <span class="col-title">曲目 / 艺人</span>
+              <span class="col-album">专辑</span>
+              <span class="col-source">来源</span>
+              <span class="col-quality">音质与大小</span>
+              <span class="col-duration">时长</span>
+              <span class="col-actions">操作</span>
+            </div>
+            <div id="playlistRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DOWNLOAD QUEUE -->
+      <section class="view" id="view-downloads" aria-label="下载任务">
+        <header class="view-header header-inline">
+          <h1 class="view-title">下载任务</h1>
+          <div class="header-actions">
+            <button type="button" class="text-btn" id="openDownloadDirFromQueueBtn">打开保存目录</button>
+            <button type="button" class="text-btn" id="clearFinishedDownloadsBtn">清理已完成</button>
+          </div>
+        </header>
+
+        <div class="scroll-area">
+          <div class="empty-state" id="downloadsEmptyState">
+            <h2>当前没有下载任务</h2>
+            <p>在搜索结果或歌单解析中点击下载按钮，实时进度和保存位置会显示在这里。</p>
+          </div>
+          <div class="download-list hidden" id="downloadsList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: LOCAL LIBRARY -->
+      <section class="view" id="view-library" aria-label="本地曲库">
+        <header class="view-header header-inline">
+          <h1 class="view-title">本地曲库</h1>
+          <div class="header-actions">
+            <input
+              type="text"
+              id="libraryFilterInput"
+              class="inline-filter-input"
+              placeholder="筛选本地歌曲"
+              autocomplete="off"
+            />
+            <button type="button" class="text-btn" id="refreshLibraryBtn">刷新</button>
+            <button type="button" class="text-btn accent-link" id="openLibraryFolderBtn">在访达中打开</button>
+          </div>
+        </header>
+
+        <div class="scroll-area">
+          <div class="empty-state" id="libraryEmptyState">
+            <h2>下载目录还是空的</h2>
+            <p>下载完成后的音乐文件会自动出现在这里，你可以直接双击播放或在访达中定位文件。</p>
+          </div>
+          <div class="library-list hidden" id="libraryList">
+            <div class="library-head">
+              <span class="lib-title">文件名</span>
+              <span class="lib-format">格式与大小</span>
+              <span class="lib-time">保存时间</span>
+              <span class="lib-actions">操作</span>
+            </div>
+            <div id="libraryRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SETTINGS -->
+      <section class="view" id="view-settings" aria-label="下载设置">
+        <header class="view-header">
+          <h1 class="view-title">下载设置</h1>
+        </header>
+
+        <div class="scroll-area">
+          <div class="settings-sheet">
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">下载保存目录</h2>
+                <p class="setting-desc">所有下载的音频与歌词文件将自动保存到此文件夹。</p>
+              </div>
+              <div class="setting-control folder-control">
+                <input type="text" id="settingDownloadDir" class="setting-input" readonly />
+                <button type="button" class="secondary-btn" id="pickFolderBtn">选择文件夹</button>
+                <button type="button" class="text-btn" id="openSettingFolderBtn">打开</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">每个音源返回结果数</h2>
+                <p class="setting-desc">数量越多搜索耗时越长，建议设为 5 至 10 首以兼顾速度。</p>
+              </div>
+              <div class="setting-control">
+                <select id="settingSearchSize" class="compact-select">
+                  <option value="3">每源 3 首（极速）</option>
+                  <option value="5">每源 5 首</option>
+                  <option value="6">每源 6 首（推荐）</option>
+                  <option value="8">每源 8 首</option>
+                  <option value="12">每源 12 首</option>
+                  <option value="20">每源 20 首</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">单音源超时时间</h2>
+                <p class="setting-desc">超过设定秒数仍未响应的音源会自动跳过，不阻塞其他平台结果。</p>
+              </div>
+              <div class="setting-control">
+                <select id="settingSearchTimeout" class="compact-select">
+                  <option value="15">15 秒</option>
+                  <option value="25">25 秒</option>
+                  <option value="30">30 秒（推荐）</option>
+                  <option value="45">45 秒</option>
+                  <option value="60">60 秒</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">自动写入歌曲标签与下载歌词</h2>
+                <p class="setting-desc">下载完成后自动嵌入专辑封面、歌手元数据，并保存同名 .lrc 歌词文件。</p>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="settingWriteTags" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">按音乐源分文件夹保存</h2>
+                <p class="setting-desc">开启后将在保存目录下按平台名称建立子文件夹存放歌曲。</p>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="settingOrganizeBySource" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h2 class="setting-title">网络代理（可选）</h2>
+                <p class="setting-desc">访问 YouTube、Spotify、TIDAL 等国际平台时可填写本地代理地址。</p>
+              </div>
+              <div class="setting-control proxy-control">
+                <input
+                  type="text"
+                  id="settingProxy"
+                  class="setting-input"
+                  placeholder="例如 http://127.0.0.1:7890"
+                  autocomplete="off"
+                />
+                <button type="button" class="primary-btn compact-btn" id="saveProxyBtn">保存</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Audio Preview Bar -->
+    <footer class="player-bar" aria-label="音频播放器">
+      <div class="player-track">
+        <div class="player-cover" id="playerCover">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="player-meta">
+          <div class="player-title" id="playerTitle">未选择曲目</div>
+          <div class="player-artist" id="playerArtist">点击任意歌曲的播放按钮试听</div>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button type="button" class="icon-btn" id="prevBtn" title="上一首" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button type="button" class="play-btn" id="playPauseBtn" title="播放或暂停" disabled>
+            <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="nextBtn" title="下一首" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+          </button>
+        </div>
+        <div class="player-progress">
+          <span class="time-text tabular" id="currentTimeText">00:00</span>
+          <input type="range" id="seekBar" class="range-slider" min="0" max="100" value="0" step="0.1" disabled aria-label="播放进度" />
+          <span class="time-text tabular" id="durationTimeText">00:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button type="button" class="text-btn" id="toggleLyricDrawerBtn" disabled>歌词</button>
+        <div class="volume-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <input type="range" id="volumeBar" class="range-slider volume-slider" min="0" max="1" step="0.02" value="0.85" aria-label="音量" />
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Lyrics Drawer -->
+  <aside class="lyric-drawer hidden" id="lyricDrawer" aria-label="歌词面板">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title" id="lyricSongTitle">歌词</h2>
+        <p class="drawer-subtitle" id="lyricSongArtist"></p>
+      </div>
+      <button type="button" class="text-btn" id="closeLyricDrawerBtn">关闭</button>
+    </div>
+    <div class="lyric-body" id="lyricBody"></div>
+  </aside>
+
+  <!-- Episodes Modal (for Ximalaya / Radio albums) -->
+  <div class="modal-backdrop hidden" id="episodesModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="episodesModalTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="episodesModalTitle">专辑分集</h2>
+          <p class="drawer-subtitle" id="episodesModalSubtitle"></p>
+        </div>
+        <button type="button" class="text-btn" id="closeEpisodesModalBtn">关闭</button>
+      </div>
+      <div class="modal-body" id="episodesList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
